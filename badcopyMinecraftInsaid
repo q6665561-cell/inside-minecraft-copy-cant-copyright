@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index Minecraftick — Всё для Minecraft</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%238b5cf6'/><text x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-weight='bold'>IM</text></svg>">
+    <style>
+        :root {
+            --bg: #08080f;
+            --bg-secondary: #111119;
+            --bg-card: #14141f;
+            --bg-card-hover: #1a1a2a;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --accent: #8b5cf6;
+            --accent-glow: #a78bfa;
+            --accent2: #06d6a0;
+            --accent2-glow: #10f5b9;
+            --danger: #ef4444;
+            --danger-glow: #f87171;
+            --border: #1e1e30;
+            --border-light: #2a2a40;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-lg: 24px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+            --glass-bg: rgba(20, 20, 35, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --nav-height: 68px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--bg);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+        }
+
+        /* ===== АНИМИРОВАННЫЙ ФОН С ЧАСТИЦАМИ ===== */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.25;
+            }
+            50% {
+                opacity: 0.9;
+            }
+        }
+        .star-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: twinkle ease-in-out infinite;
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(10, 10, 18, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            transition: var(--transition);
+        }
+        .nav.scrolled {
+            background: rgba(10, 10, 18, 0.92);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+            transition: var(--transition);
+        }
+        .nav__logo:hover {
+            transform: scale(1.03);
+        }
+        .nav__logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            transition: var(--transition);
+        }
+        .nav__logo:hover .nav__logo-icon {
+            box-shadow: 0 0 32px rgba(139, 92, 246, 0.7);
+        }
+        .nav__links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav__links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 9px 16px;
+            border-radius: 24px;
+            transition: var(--transition);
+            position: relative;
+            white-space: nowrap;
+        }
+        .nav__links a:hover,
+        .nav__links a.active {
+            color: #fff;
+            background: rgba(139, 92, 246, 0.15);
+        }
+        .nav__links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--accent-glow);
+            transition: transform 0.3s ease;
+        }
+        .nav__links a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        .nav__burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .nav__burger span {
+            width: 26px;
+            height: 2.5px;
+            border-radius: 3px;
+            background: var(--text);
+            transition: var(--transition);
+        }
+        .nav__burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav__burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav__burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 900px) {
+            .nav__links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(14, 14, 24, 0.97);
+                backdrop-filter: blur(30px);
+                flex-direction: column;
+                padding: 90px 28px 30px;
+                gap: 8px;
+                transition: var(--transition);
+                border-left: 1px solid var(--border-light);
+                overflow-y: auto;
+            }
+            .nav__links.open {
+                right: 0;
+            }
+            .nav__links a {
+                font-size: 1rem;
+                padding: 12px 18px;
+                border-radius: var(--radius-sm);
+                width: 100%;
+            }
+            .nav__burger {
+                display: flex;
+            }
+            .nav {
+                padding: 0 18px;
+            }
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(var(--nav-height) + 20px) 20px 40px;
+        }
+
+        /* ===== HERO СЕКЦИЯ ===== */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 50px;
+            position: relative;
+        }
+        .hero__badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 24px;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--accent-glow);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.7s ease;
+        }
+        .hero__title {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            animation: fadeInUp 0.7s ease 0.1s both;
+            background: linear-gradient(135deg, #fff 20%, var(--accent-glow) 50%, #c4b5fd 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero__subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto 32px;
+            animation: fadeInUp 0.7s ease 0.2s both;
+        }
+        .hero__cta {
+            display: inline-flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.7s ease 0.3s both;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            letter-spacing: 0.2px;
+        }
+        .btn--primary {
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.35);
+        }
+        .btn--primary:hover {
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.6);
+            transform: translateY(-3px);
+        }
+        .btn--outline {
+            background: transparent;
+            border: 2px solid var(--border-light);
+            color: var(--text);
+        }
+        .btn--outline:hover {
+            border-color: var(--accent);
+            color: #fff;
+            background: rgba(139, 92, 246, 0.08);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        .section {
+            margin: 20px 0 50px;
+            animation: fadeInUp 0.8s ease both;
+        }
+        .section__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .section__title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section__title .icon-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .icon-dot--maps {
+            background: #f59e0b;
+            box-shadow: 0 0 14px #f59e0b;
+        }
+        .icon-dot--shaders {
+            background: #06d6a0;
+            box-shadow: 0 0 14px #06d6a0;
+        }
+        .icon-dot--datapacks {
+            background: #3b82f6;
+            box-shadow: 0 0 14px #3b82f6;
+        }
+        .icon-dot--mods {
+            background: #ef4444;
+            box-shadow: 0 0 14px #ef4444;
+        }
+        .icon-dot--servers {
+            background: #f97316;
+            box-shadow: 0 0 14px #f97316;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.7);
+                opacity: 0.4;
+            }
+        }
+        .section__more {
+            color: var(--accent-glow);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .section__more:hover {
+            color: #fff;
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* ===== КАРТОЧКИ ПУБЛИКАЦИЙ ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+        }
+        @media (max-width: 400px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        .card:hover {
+            border-color: var(--border-light);
+            background: var(--bg-card-hover);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow), var(--shadow-card);
+        }
+        .card__image-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: #0a0a14;
+        }
+        .card__image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .card:hover .card__image-wrap img {
+            transform: scale(1.06);
+        }
+        .card__image-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(20, 20, 35, 0.9), transparent);
+            pointer-events: none;
+        }
+        .card__badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            z-index: 2;
+            backdrop-filter: blur(8px);
+        }
+        .badge--map {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+        .badge--shader {
+            background: rgba(6, 214, 160, 0.2);
+            color: #6ee7b7;
+            border: 1px solid rgba(6, 214, 160, 0.35);
+        }
+        .badge--datapack {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+        .card__body {
+            padding: 16px 18px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card__title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: color 0.2s;
+        }
+        .card:hover .card__title {
+            color: #fff;
+        }
+        .card__desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+            margin-bottom: 10px;
+        }
+        .card__meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            flex-wrap: wrap;
+        }
+        .card__meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .card__rating {
+            margin-left: auto;
+            font-weight: 700;
+            color: var(--accent2);
+            font-size: 0.85rem;
+        }
+
+        /* ===== ЗАГЛУШКА ===== */
+        .placeholder-card {
+            background: var(--bg-card);
+            border: 2px dashed var(--border-light);
+            border-radius: var(--radius);
+            padding: 40px 24px;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .placeholder-card:hover {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.03);
+        }
+        .placeholder-card__icon {
+            font-size: 3rem;
+            animation: shake 3s ease-in-out infinite;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+            15% {
+                transform: rotate(-6deg);
+            }
+            30% {
+                transform: rotate(6deg);
+            }
+            45% {
+                transform: rotate(-3deg);
+            }
+            60% {
+                transform: rotate(3deg);
+            }
+            75% {
+                transform: rotate(0);
+            }
+        }
+        .placeholder-card__text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .placeholder-card__sub {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            max-width: 400px;
+        }
+
+        /* ===== СЕКЦИЯ С ЗАГОЛОВКОМ-ЗАГЛУШКОЙ ===== */
+        .disabled-section {
+            opacity: 0.65;
+            pointer-events: none;
+            filter: grayscale(20%);
+            position: relative;
+        }
+        .disabled-section .section__title {
+            color: var(--text-dim);
+        }
+        .disabled-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            pointer-events: auto;
+        }
+        .disabled-overlay__banner {
+            background: rgba(20, 20, 30, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--danger);
+            border-radius: var(--radius-lg);
+            padding: 30px 36px;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(239, 68, 68, 0.2);
+            animation: fadeInUp 0.6s ease;
+        }
+        .disabled-overlay__banner h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fca5a5;
+            margin-bottom: 6px;
+        }
+        .disabled-overlay__banner p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-top: 1px solid var(--border);
+            margin-top: 30px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+        .footer a {
+            color: var(--accent-glow);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer a:hover {
+            color: #fff;
+        }
+        .footer__links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 14px;
+        }
+
+        /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 10px 30px;
+            }
+            .hero__title {
+                font-size: 1.8rem;
+            }
+            .hero__subtitle {
+                font-size: 1rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .section__title {
+                font-size: 1.35rem;
+            }
+            .btn {
+                padding: 11px 22px;
+                font-size: 0.88rem;
+            }
+            .nav__logo {
+                font-size: 1rem;
+            }
+            .nav__logo-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== СКРОЛЛ-ИНДИКАТОР ===== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounceDown 2s ease-in-out infinite;
+            opacity: 0.6;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+        .scroll-indicator svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== АНИМИРОВАННЫЙ ФОН С ЧАСТИЦАМИ ===== -->
+    <div class="particles-bg" id="particlesBg" aria-hidden="true"></div>
+
+    <!-- ===== НАВИГАЦИЯ ===== -->
+    <nav class="nav" id="nav">
+        <a href="#hero" class="nav__logo" title="Index Minecraftick">
+            <span class="nav__logo-icon">IM</span>
+            <span>Index Minecraftick</span>
+        </a>
+        <button class="nav__burger" id="burger" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav__links" id="navLinks">
+            <li><a href="#maps" data-section="maps">🗺️ Карты</a></li>
+            <li><a href="#shaders" data-section="shaders">✨ Шейдеры</a></li>
+            <li><a href="#datapacks" data-section="datapacks">📦 Дата-паки</a></li>
+            <li><a href="#mods" data-section="mods" style="color:#f87171;">⚠️ Моды</a></li>
+            <li><a href="#servers" data-section="servers" style="color:#fb923c;">🔌 Сервера</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕЙНЕР ===== -->
+    <div class="main-container">
+
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="hero">
+            <div class="hero__badge">⚡ Неофициальный портал</div>
+            <h1 class="hero__title">Index Minecraftick</h1>
+            <p class="hero__subtitle">
+                Каталог карт, шейдеров, дата-паков и других материалов для Minecraft.
+                Следим за новинками комьюнити каждый день.
+            </p>
+            <div class="hero__cta">
+                <a href="#maps" class="btn btn--primary">📥 Смотреть карты</a>
+                <a href="#shaders" class="btn btn--outline">✨ Шейдеры</a>
+            </div>
+            <div class="scroll-indicator" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ===== СЕКЦИЯ: КАРТЫ ===== -->
+        <section class="section" id="maps">
+            <div class="section__header">
+                <h2 class="section__title">
+                    <span class="icon-dot icon-dot--maps"></span> Последние карты
+                </h2>
+                <a href="/maps/" class="section__more">Все карты →</a>
+            </div>
+            <div class="cards-grid">
+                <!-- Карта 1 -->
+                <a href="/maps/192993-fear-of-silence-episode-1-sweet-home.html" class="card">
+                    <div class="card__image-wrap">
+                        <span class="card__badge badge--map">Карта • RU</span>
+                        <img src="/uploads/files/2026-05/69fb6a600bda0.png" alt="Fear of Silence" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#1a1a2e,#16213e)';">
+                    </div>
+                    <div class="card__body">
+                        <div class="card__title">Fear of Silence episode 1: Sweet Home [1.12.2]</div>
+                        <div class="card__desc">Меня зовут Майкл. Я жил самой обычной жизнью… Но есть кое-кто, кому это не нравится. Ваша задача — пережить ситуацию и встретиться с маньяком.</div>
+                        <div class="card__meta">
+                            <span>👤 n0nne1</span>
+                            <span>👁️ 1.6k</span>
+                            <span>💬 4</span>
+                            <span class="card__rating">+8</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Карта 2 -->
+                <a href="/maps/192937-disastres.html" class="card">
+                    <div class="card__image-wrap">
+                        <span class="card__badge badge--map">Карта • RU</span>
+                        <img src="/uploads/files/2026-05/192937_69f8c9f97bb15.png" alt="Disastres" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#1a1a2e,#16213e)';">
+                    </div>
+                    <div class="card__body">
+                        <div class="card__title">Disastres [1.16.5]</div>
+                        <div class="card__desc">Сюжетная карта про крушение самолёта на секретный объект. 8 концовок. Хорошо спрятанные локации.</div>
+                        <div class="card__meta">
+                            <span>👤 kaktys468064</span>
+                            <span>👁️ 722</span>
+                            <span>💬 1</span>
+                            <span class="card__rating">+2</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Карта 3 -->
+                <a href="/maps/192271-portal-2-beta.html" class="card">
+                    <div class="card__image-wrap">
+                        <span class="card__badge badge--map">Карта • RU</span>
+                        <img src="/uploads/files/2026-04/69d41605843ad.png" alt="Portal 2" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#1a1a2e,#16213e)';">
+                    </div>
+                    <div class="card__body">
+                        <div class="card__title">Portal 2 (beta chapter 1) [1.21.4]</div>
+                        <div class="card__desc">Воссоздание Portal 2 в Minecraft! Головоломки с порталами, кубы, атмосфера Aperture Science.</div>
+                        <div class="card__meta">
+                            <span>👤 Qwert studio</span>
+                            <span>👁️ 385</span>
+                            <span>💬 0</span>
+                            <span class="card__rating">0</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== СЕКЦИЯ: ШЕЙДЕРЫ ===== -->
+        <section class="section" id="shaders">
+            <div class="section__header">
+                <h2 class="section__title">
+                    <span class="icon-dot icon-dot--shaders"></span> Шейдеры
+                </h2>
+                <a href="/shaders/" class="section__more">Все шейдеры →</a>
+            </div>
+            <div class="cards-grid">
+                <a href="/shaders/193026-serenacore-summer.html" class="card">
+                    <div class="card__image-wrap">
+                        <span class="card__badge badge--shader">Шейдер</span>
+                        <img src="/uploads/files/2026-05/69fdfdd0d5d0a.png" alt="SerenaCore Summer" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#0f3460,#16213e)';">
+                    </div>
+                    <div class="card__body">
+                        <div class="card__title">SerenaCore Summer [26.1.2] [1.21.11]</div>
+                        <div class="card__desc">Обновлённая версия для лета 2026. Тёплые оттенки, оптимизация для слабых ПК. Совместимость с Iris, Oculus, OptiFine.</div>
+                        <div class="card__meta">
+                            <span>👤 Союз_Программистов</span>
+                            <span>👁️ 2k</span>
+                            <span>💬 0</span>
+                            <span class="card__rating">+2</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== СЕКЦИЯ: ДАТА-ПАКИ ===== -->
+        <section class="section" id="datapacks">
+            <div class="section__header">
+                <h2 class="section__title">
+                    <span class="icon-dot icon-dot--datapacks"></span> Дата-паки
+                </h2>
+                <a href="/data-packs/" class="section__more">Все дата-паки →</a>
+            </div>
+            <div class="cards-grid">
+                <a href="/data-packs/192985-prokachka-oruzhiya-swordland.html" class="card">
+                    <div class="card__image-wrap">
+                        <span class="card__badge badge--datapack">Дата-пак</span>
+                        <img src="/uploads/files/2026-05/69fa9a85986e8.png" alt="SwordLand" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#1e3a5f,#16213e)';">
+                    </div>
+                    <div class="card__body">
+                        <div class="card__title">Прокачка оружия SwordLand [1.20.2]</div>
+                        <div class="card__desc">Призывайте демонов, копите души и покупайте оружие. У мечей есть способности — например, резать воздух.</div>
+                        <div class="card__meta">
+                            <span>👤 REVISION & MRigotoGame</span>
+                            <span>👁️ 204</span>
+                            <span>💬 0</span>
+                            <span class="card__rating">+1</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== СЕКЦИЯ: МОДЫ (ЗАГЛУШКА) ===== -->
+        <section class="section disabled-section" id="mods" style="position:relative;">
+            <div class="section__header">
+                <h2 class="section__title">
+                    <span class="icon-dot icon-dot--mods"></span> Моды
+                </h2>
+                <span class="section__more" style="opacity:0.5;">Все моды →</span>
+            </div>
+            <div class="cards-grid" style="opacity:0.35; pointer-events:none;">
+                <!-- Заглушки карточек модов -->
+                <div class="card">
+                    <div class="card__image-wrap" style="background:linear-gradient(135deg,#2a1a1a,#1a1a2e);"></div>
+                    <div class="card__body">
+                        <div class="card__title">Creeper Craters Regenerate [26.1.2]</div>
+                        <div class="card__desc">Блоки, разрушенные взрывами мобов, восстанавливаются со временем.</div>
+                        <div class="card__meta"><span>👤 SoundsoftheSun</span><span>👁️ 719</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card__image-wrap" style="background:linear-gradient(135deg,#2a1a1a,#1a1a2e);"></div>
+                    <div class="card__body">
+                        <div class="card__title">Bow Upgrade [1.21.11]</div>
+                        <div class="card__desc">Улучшенные луки от железного до незеритового.</div>
+                        <div class="card__meta"><span>👤 MeNotCloy</span><span>👁️ 317</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card__image-wrap" style="background:linear-gradient(135deg,#2a1a1a,#1a1a2e);"></div>
+                    <div class="card__body">
+                        <div class="card__title">Planetoids Skyblock [1.21.1]</div>
+                        <div class="card__desc">Скайблок с планетоидами. Стройте мосты к новым ресурсам.</div>
+                        <div class="card__meta"><span>👤 captaintenneal81</span><span>👁️ 469</span></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Баннер-заглушка -->
+            <div class="disabled-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;z-index:3;">
+                <div class="disabled-overlay__banner">
+                    <h3>🚫 К сожалению, нет серверов и моды не выложены</h3>
+                    <p>Раздел модов временно недоступен. Следите за обновлениями — мы работаем над наполнением.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== СЕКЦИЯ: СЕРВЕРА (ЗАГЛУШКА) ===== -->
+        <section class="section disabled-section" id="servers" style="position:relative;">
+            <div class="section__header">
+                <h2 class="section__title">
+                    <span class="icon-dot icon-dot--servers"></span> Сервера Minecraft
+                </h2>
+                <span class="section__more" style="opacity:0.5;">Все сервера →</span>
+            </div>
+            <div class="cards-grid" style="opacity:0.3; pointer-events:none;">
+                <div class="placeholder-card">
+                    <div class="placeholder-card__icon">🖥️</div>
+                    <div class="placeholder-card__text">CheatMine ВСЕМ VIP</div>
+                    <div class="placeholder-card__sub">mc.cheatmine.ru:25565 • 1.8.9</div>
+                </div>
+                <div class="placeholder-card">
+                    <div class="placeholder-card__icon">🌐</div>
+                    <div class="placeholder-card__text">Mineland Network</div>
+                    <div class="placeholder-card__sub">mc.mineland.net:25565 • 1.8</div>
+                </div>
+                <div class="placeholder-card">
+                    <div class="placeholder-card__icon">🏰</div>
+                    <div class="placeholder-card__text">LastCraft</div>
+                    <div class="placeholder-card__sub">play.lastcraft.net:25565 • 1.8</div>
+                </div>
+            </div>
+            <!-- Баннер-заглушка -->
+            <div class="disabled-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;z-index:3;">
+                <div class="disabled-overlay__banner">
+                    <h3>🚫 К сожалению, нет серверов и моды не выложены</h3>
+                    <p>Список серверов в данный момент неактуален. Пожалуйста, загляните позже.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ФУТЕР ===== -->
+        <footer class="footer">
+            <div class="footer__links">
+                <a href="/forum/">Форум</a>
+                <a href="/crafting/">Рецепты крафта</a>
+                <a href="/instructions/">Инструкции</a>
+                <a href="/generator/">Генераторы</a>
+                <a href="/rules/">Правила</a>
+                <a href="https://vk.com/minecraft_inside_ru" target="_blank" rel="noopener">ВКонтакте</a>
+                <a href="https://t.me/MinecraftInsideRu" target="_blank" rel="noopener">Телеграм</a>
+            </div>
+            <p>© 2013–2026 <strong>Index Minecraftick</strong> — неофициальный сайт по игре Minecraft.</p>
+            <p style="font-size:0.78rem;margin-top:6px;">Minecraft является собственностью Mojang Studios. Компания не имеет отношения к данному сайту.</p>
+            <p style="font-size:0.75rem;margin-top:4px;color:var(--text-dim);">
+                📧 <a href="mailto:contact@minecraft-inside.ru">contact@minecraft-inside.ru</a> •
+                <a href="/dmca/">DMCA</a> •
+                <a href="/gdpr.html">Privacy Policy</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- ===== СКРИПТЫ ===== -->
+    <script>
+        (function() {
+            // --- ГЕНЕРАЦИЯ ЧАСТИЦ ФОНА ---
+            const particlesBg = document.getElementById('particlesBg');
+            const particleColors = ['#8b5cf6', '#a78bfa', '#6366f1', '#06d6a0', '#10f5b9', '#f59e0b', '#fcd34d',
+                '#ffffff'
+            ];
+
+            function createParticle() {
+                const el = document.createElement('div');
+                el.classList.add('particle');
+                const size = Math.random() * 4 + 1.5;
+                el.style.width = size + 'px';
+                el.style.height = size + 'px';
+                el.style.left = Math.random() * 100 + '%';
+                el.style.background = particleColors[Math.floor(Math.random() * particleColors.length)];
+                el.style.boxShadow = '0 0 ' + (size * 5) + 'px ' + el.style.background;
+                el.style.animationDuration = (Math.random() * 14 + 8) + 's';
+                el.style.animationDelay = Math.random() * 12 + 's';
+                particlesBg.appendChild(el);
+
+                el.addEventListener('animationend', () => {
+                    el.remove();
+                });
+            }
+
+            // Статические звёздочки
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star-dot');
+                const s = Math.random() * 2 + 0.8;
+                star.style.width = s + 'px';
+                star.style.height = s + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.opacity = Math.random() * 0.5 + 0.15;
+                particlesBg.appendChild(star);
+            }
+
+            // Плавающие частицы
+            const totalParticles = 35;
+            for (let i = 0; i < totalParticles; i++) {
+                setTimeout(() => {
+                    createParticle();
+                }, i * 180);
+            }
+            setInterval(() => {
+                if (particlesBg.querySelectorAll('.particle').length < 30) {
+                    createParticle();
+                }
+            }, 2500);
+
+            // --- НАВИГАЦИЯ ---
+            const nav = document.getElementById('nav');
+            const burger = document.getElementById('burger');
+            const navLinks = document.getElementById('navLinks');
+            const allNavAnchors = navLinks.querySelectorAll('a');
+
+            // Мобильное меню
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                navLinks.classList.toggle('open');
+            });
+
+            // Закрытие меню при клике на якорь (мобилка)
+            allNavAnchors.forEach(link => {
+                link.addEventListener('click', () => {
+                    burger.classList.remove('active');
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // Тень при скролле
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // --- АКТИВНЫЙ ПУНКТ МЕНЮ ПО СЕКЦИЯМ ---
+            const sections = document.querySelectorAll('section[id]');
+            function updateActiveLink() {
+                let currentId = '';
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 120) {
+                        currentId = sec.id;
+                    }
+                });
+                allNavAnchors.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('data-section') === currentId) {
+                        a.classList.add('active');
+                    }
+                });
+            }
+            window.addEventListener('scroll', updateActiveLink);
+            updateActiveLink();
+
+            // --- ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ ---
+            const observerOptions = { threshold: 0.08, rootMargin: '0px 0px -40px 0px' };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        entry.target.style.opacity = '1';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.section').forEach((sec, i) => {
+                sec.style.animationDelay = (i * 0.06) + 's';
+                sec.style.animationPlayState = 'paused';
+                sec.style.opacity = '0';
+                sec.style.animation = 'fadeInUp 0.8s ease both';
+                sec.style.animationDelay = (i * 0.05) + 's';
+                observer.observe(sec);
+                // Сразу запускаем, если видно
+                const rect = sec.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    sec.style.animationPlayState = 'running';
+                    sec.style.opacity = '1';
+                }
+            });
+
+            console.log('%c🧊 Index Minecraftick %cготов к исследованию!',
+                'font-size:1.2em;color:#a78bfa;', 'color:#94a3b8;');
+            console.log('%cЛендинг с картами, шейдерами и дата-паками. Моды и сервера — заглушки.',
+                'color:#94a3b8;font-style:italic;');
+        })();
+    </script>
+</body>
+</html>
